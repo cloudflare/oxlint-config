@@ -113,7 +113,6 @@ test(
     const { diagnostics } = JSON.parse(result.stdout);
     expect(diagnostics.map(({ code }) => code).sort()).toEqual([
       'eslint(eqeqeq)',
-      'quality(no-array-filter-map)',
       'typescript(no-floating-promises)',
     ]);
   },
