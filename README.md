@@ -83,8 +83,8 @@ export default defineConfig({
 });
 ```
 
-Oxlint doesn't report TypeScript compiler errors by default, so keep your
-type-check command in CI or set `options.typeCheck: true`.
+The preset sets `options.typeCheck: true`, so Oxlint reports TypeScript
+compiler errors and a separate type-check command in CI is optional.
 
 ## Migrating an existing project
 

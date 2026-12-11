@@ -14,6 +14,10 @@ const typeScriptTests = [
 const config = {
   ...nkzw,
   ignorePatterns: ['**/node_modules/**'],
+  options: {
+    ...nkzw.options,
+    typeCheck: true,
+  },
   overrides: [
     // nkzw exempts specific application entry points from no-console.
     ...(nkzw.overrides ?? []).filter(({ rules }) => rules?.['no-console'] !== 'off'),
