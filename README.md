@@ -104,6 +104,8 @@ agents the full workflow. The npm package includes it at the same path.
   upgrades can't enable rules through category membership.
 - `eqeqeq` applies to `null` checks. Use `value === null || value === undefined`
   to check for both.
+- In a conditional object spread, use `null` for the branch that adds no
+  properties, as in `...(timeout === undefined ? null : { timeout })`.
 - `typescript/no-misused-promises` reports promise-returning callbacks where
   `void` is expected. React projects can set
   `checksVoidReturn: { attributes: false }` in a JSX file override and catch

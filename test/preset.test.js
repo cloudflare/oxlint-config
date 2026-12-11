@@ -33,10 +33,22 @@ test('a consumer can load the preset with its lint rules and file overrides', as
         return (value as { text: string }).text;
       }
     `,
+    'empty-spread.ts': `
+      export const options = (name: string, timeout?: number) => ({
+        name,
+        ...(timeout === undefined ? {} : { timeout }),
+      });
+    `,
     'eval.js': 'eval("1 + 2");',
     'globals.js': 'export const location = window.location.href + process.cwd();',
     'method.test.ts': detachedMethod,
     'method.ts': detachedMethod,
+    'null-spread.ts': `
+      export const options = (name: string, timeout?: number) => ({
+        name,
+        ...(timeout === undefined ? null : { timeout }),
+      });
+    `,
     'nullish.ts': `
       export const loose = (value: number | null | undefined) => value == null;
       export const strict = (value: number | null | undefined) =>
@@ -112,6 +124,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
   );
   expect(findings.sort()).toEqual([
     'assertion.ts typescript(no-unsafe-type-assertion) error',
+    'empty-spread.ts quality(no-conditional-empty-object-spread) error',
     'eval.js eslint(no-eval) error',
     'method.ts typescript(unbound-method) error',
     'nullish.ts eslint(eqeqeq) error',

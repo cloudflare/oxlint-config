@@ -53,7 +53,6 @@ const config = {
     eqeqeq: 'error',
     'import/no-self-import': 'error',
     'no-eval': 'error',
-    'quality/no-conditional-empty-object-spread': 'off',
     'typescript/unbound-method': 'error',
 
     // Keep types out of runtime imports.
