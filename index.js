@@ -53,6 +53,7 @@ const config = {
     eqeqeq: 'error',
     'import/no-self-import': 'error',
     'no-eval': 'error',
+    'quality/no-known-value-widening': 'off',
     'quality/no-object-parameters': 'off',
     'typescript/unbound-method': 'error',
     'unicorn/prefer-top-level-await': 'off',
