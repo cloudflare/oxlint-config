@@ -13,9 +13,9 @@ description: Migrate an existing JavaScript or TypeScript project to @cloudflare
    `@cloudflare/oxlint-config/vite-plus` with `vp lint`. Update the project's
    lint command and CI where needed.
    Carry forward applicable project rules, ignore patterns, environments,
-   and file overrides. Keep the project's type-check command. If the old preset
-   ran the compiler in CI, preserve that coverage with a separate type-check
-   command or `options.typeCheck: true`.
+   and file overrides. The preset reports TypeScript compiler errors by
+   default. Keep any project type-check command that covers additional
+   files, project references, or framework-specific checks.
 2. Run the project's lint command with the new preset across the same files
    checked in CI. Temporarily set each newly failing rule to `'off'` in the
    project config. This may disable most of the preset in a large migration.

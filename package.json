@@ -33,13 +33,13 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@nkzw/oxlint-config": "4.1.0"
+    "@nkzw/oxlint-config": "4.2.1"
   },
   "devDependencies": {
     "eslint-plugin-perfectionist": "^5.14.0",
-    "oxlint": "^1.94.0",
-    "tsrs": "^7.1.0-beta.tsrs3",
-    "vite-plus": "^1.7.0"
+    "oxlint": "^1.97.0",
+    "tsrs": "^7.1.0-rc.3",
+    "vite-plus": "^1.10.0"
   },
   "peerDependencies": {
     "oxlint": "^1.94.0",
@@ -60,5 +60,5 @@
   "engines": {
     "node": "^22.18.0 || >=24.0.0"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.29.0"
 }

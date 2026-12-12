@@ -7,6 +7,7 @@ import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import { findPackageJSON } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import vitePlus from 'vite-plus/package.json' with { type: 'json' };
 import { expect, test } from 'vite-plus/test';
 import manifest from '../package.json' with { type: 'json' };
 
@@ -33,8 +34,8 @@ test(
       'package.json': JSON.stringify({
         devDependencies: {
           '@cloudflare/oxlint-config': 'file:./preset.tgz',
-          typescript: '6.0.3',
-          'vite-plus': '1.7.0',
+          typescript: '7.0.2',
+          'vite-plus': vitePlus.version,
         },
         packageManager: manifest.packageManager,
         private: true,
@@ -44,6 +45,7 @@ test(
         'autoInstallPeers: false',
         'dedupePeerDependents: false',
         'hoist: false',
+        'minimumReleaseAgeExclude: ["@nkzw/*"]',
         'strictPeerDependencies: true',
       ].join('\n'),
       'tsconfig.json': JSON.stringify({
