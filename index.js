@@ -55,6 +55,7 @@ const config = {
     'no-eval': 'error',
     'quality/no-object-parameters': 'off',
     'typescript/unbound-method': 'error',
+    'unicorn/prefer-top-level-await': 'off',
 
     // Keep types out of runtime imports.
     'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
