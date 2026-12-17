@@ -64,10 +64,8 @@ const config = {
     'typescript/prefer-includes': 'error',
     'typescript/prefer-nullish-coalescing': 'error',
     'typescript/prefer-optional-chain': 'error',
-    'typescript/prefer-string-starts-ends-with': 'error',
     'typescript/unbound-method': 'error',
     'unicorn/no-single-promise-in-promise-methods': 'error',
-    'unicorn/no-unnecessary-await': 'error',
     'unicorn/prefer-top-level-await': 'off',
     'vitest/valid-title': 'error',
 
