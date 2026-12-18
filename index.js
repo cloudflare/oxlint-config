@@ -18,6 +18,12 @@ const config = {
     // nkzw exempts specific application entry points from no-console.
     ...(nkzw.overrides ?? []).filter(({ rules }) => rules?.['no-console'] !== 'off'),
     {
+      files: ['**/scripts/**'],
+      rules: {
+        'no-console': 'off',
+      },
+    },
+    {
       files: typeScriptFiles,
       rules: {
         'no-throw-literal': 'off',
