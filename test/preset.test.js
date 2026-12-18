@@ -17,6 +17,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
   const project = await mkdtemp(join(root, '.consumer-'));
   onTestFinished(() => rm(project, { force: true, recursive: true }));
   await mkdir(join(project, 'server', 'src'), { recursive: true });
+  await mkdir(join(project, 'scripts'));
 
   const detachedMethod = `
     class Counter {
@@ -73,6 +74,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
         load();
       }
     `,
+    'scripts/build.ts': 'console.log("built");',
     'self.ts': `
       import { value as importedValue } from './self';
 
@@ -87,7 +89,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
     'throw.ts': 'export function fail(): never { throw "failure"; }',
     'tsconfig.json': JSON.stringify({
       compilerOptions: { noEmit: true, strict: true, types: [] },
-      include: ['*.ts', 'server/src/*.tsx'],
+      include: ['*.ts', 'scripts/*.ts', 'server/src/*.tsx'],
     }),
   };
   await Promise.all(

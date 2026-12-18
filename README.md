@@ -64,7 +64,7 @@ Run `vp lint` locally and in CI.
 Both examples set `env` and `ignorePatterns` explicitly because Oxlint 1.94
 reads them from the root lint config. To customize the preset, add `rules`
 and `overrides` alongside `extends`. This standalone example allows non-null
-assertions throughout the project and console calls in `scripts/`.
+assertions throughout the project and console calls in a logger module.
 
 ```ts
 export default defineConfig({
@@ -76,7 +76,7 @@ export default defineConfig({
   },
   overrides: [
     {
-      files: ['scripts/**'],
+      files: ['src/logger.ts'],
       rules: { 'no-console': 'off' },
     },
   ],
@@ -123,8 +123,9 @@ agents the full workflow. The npm package includes it at the same path.
   turn off `only-throw-error`, `unbound-method`, `no-explicit-any`,
   `no-non-null-assertion`, `no-unsafe-argument`, `no-unsafe-assignment`, and
   `no-unsafe-member-access`.
-- `no-console` applies everywhere, including the entry points that nkzw
-  exempts. Add a file override where logging is expected.
+- `no-console` is off in `scripts/` directories. It applies everywhere else,
+  including the entry points that nkzw exempts. Add a file override where
+  logging is expected.
 
 ## Development
 
