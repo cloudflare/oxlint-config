@@ -59,6 +59,101 @@ export default defineConfig({
 
 Run `vp lint` locally and in CI.
 
+### Effect
+
+Projects on [Effect](https://effect.website) 4.1 or later can extend
+`@cloudflare/oxlint-config/effect`, or `@cloudflare/oxlint-config/vite-plus/effect`
+with Vite+, instead of the default entry. It adds two plugins to the preset:
+
+- `effecttsgo`: the 157 Effect language service rules from
+  [@effect/tsgo](https://github.com/Effect-TS/tsgo). They use type information.
+- `effect-quality`: 42 Effect rules that only read syntax.
+
+Install the Effect packages next to the preset. The default entries don't load
+them, so projects without Effect don't need them.
+
+```sh
+npm install -D @effect/tsgo@^0.78.0 oxlint-plugin-effect@^0.32.4 @enfect/oxlint@^0.10.1
+```
+
+```ts
+import cloudflare from '@cloudflare/oxlint-config/effect';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+  extends: [cloudflare],
+  env: cloudflare.env,
+  ignorePatterns: cloudflare.ignorePatterns,
+});
+```
+
+`effecttsgo` is a native plugin that only the `effect-tsgo` wrapper loads, so
+plain `oxlint` and `vp lint` fail on this entry with
+`Unknown plugin: 'effecttsgo'`. Run every lint through the wrapper:
+
+- Vite+: `effect-tsgo vp lint` (or `effect-tsgo vp check`).
+- Standalone Oxlint: `effect-tsgo --tsrs-lint oxlint --type-aware`.
+
+`@effect/tsgo` 0.78.0 supports Oxlint 1.96 and 1.97 and ships patched builds of
+`tsrs` 7.1.0-beta.tsrs7, 7.1.0-rc.1, and 7.1.0-rc.3. With `--tsrs-lint`, it uses the
+build for the installed `tsrs` and falls back to its newest one. Without
+`--tsrs-lint`, `effect-tsgo oxlint` rejects other `tsrs` versions.
+
+The entry turns on every `effecttsgo` rule as an error except
+`missing-pipeable-signature`, which demands Effect-style data-last overloads on
+every exported multi-argument function.
+
+`effect-quality` holds the Effect rules from
+[K-Mistele/anti-slop](https://github.com/K-Mistele/anti-slop), with its
+settings. 19 rules are bundled with the preset under the MIT license in
+[effect/LICENSE](effect/LICENSE), including rules from
+[dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop):
+
+- Errors: model failures as tagged errors and handle them by tag
+  (`no-manual-effect-error-tag`, `no-manual-tag-comparison`,
+  `no-manual-tagged-construction`, `no-manual-tagged-type`,
+  `prefer-effect-match`, `prefer-tagged-error-handling`), keep the cause when
+  mapping to a new error (`require-cause-when-narrowing`), and fail instead of
+  throwing inside `Effect.gen` (`throw-in-effect-gen`).
+- Services: build them with `make` and `layer` and read dependencies from the
+  context (`require-service-make-layer`, `prefer-yield-service`,
+  `no-service-parameters`, `no-service-constructor-imports`,
+  `no-static-effect-service-forwarders`, `no-ordie-in-service-construction`,
+  `no-reprovide-ambient-service`), and keep fakes out of `src/`
+  (`no-test-code-in-src`).
+- Operations: add a span to each service operation
+  (`require-operation-span`), bound every retry (`no-unbounded-retry`), and
+  stream large files instead of reading them whole (`stream-large-files`).
+
+The other 23 rules are re-exported from two MIT-licensed packages, which build
+their rules on Effect at runtime:
+
+- [oxlint-plugin-effect](https://github.com/cevr/effect-oxlint), which needs
+  Effect 4.1: `noAliasTestLayer`, `noDynamicImports`, `noEagerAcquire`,
+  `noLocaleCompare`, `noManagedRuntimeInEffect`, `noPerCallCacheConstruction`,
+  `noPointFreeLog`, `noRunCollectOnUnboundedStream`, `noSilentCatchAll`,
+  `noUnboundedConcurrency`, `requireForceKillAfter`, and
+  `requireSuppressionReason`. Its `noUnboundedRetry` is left out because
+  `no-unbounded-retry` replaces it and also accepts Effect 4.1's
+  `Schedule.upTo` bounds.
+- [@enfect/oxlint](https://github.com/mpsuesser/enfect): `avoid-expect-in-if`,
+  `avoid-mutable-state`, `avoid-option-getorthrow`,
+  `effect-promise-vs-trypromise`, `effect-run-in-body`,
+  `no-cause-in-http-response`, `no-effect-ignore-then-as`,
+  `prefer-duration-constructors`, `prefer-option-over-null`,
+  `prefer-redacted-config`, and `yield-in-for-loop`. Its `throw-in-effect-gen`
+  is left out because the bundled `throw-in-effect-gen` replaces it and
+  reports a `throw` only when the generator itself throws.
+
+- Every `effect-quality` rule is an error.
+- Test files (`*.test.*`, `*.spec.*`, `test/`, `tests/`, and `__tests__/`) turn
+  off `throw-in-effect-gen`, `noUnboundedConcurrency`,
+  `avoid-option-getorthrow`, `effect-promise-vs-trypromise`, and
+  `effect-run-in-body`.
+- `.cjs`, `.mjs`, and `*.config.js` files turn off `noDynamicImports`.
+- `effect-quality/effect-run-in-body` allows `Effect.run*` only at entry
+  points. Add a file override for yours, such as `src/main.ts`.
+
 ### Project settings
 
 Both examples set `env` and `ignorePatterns` explicitly because Oxlint 1.94
