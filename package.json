@@ -8,6 +8,8 @@
     "url": "git+https://github.com/cloudflare/oxlint-config.git"
   },
   "files": [
+    "effect",
+    "effect.js",
     "index.js",
     "index.d.ts",
     "vite-plus.d.ts",
@@ -19,9 +21,17 @@
       "types": "./index.d.ts",
       "default": "./index.js"
     },
+    "./effect": {
+      "types": "./index.d.ts",
+      "default": "./effect.js"
+    },
     "./vite-plus": {
       "types": "./vite-plus.d.ts",
       "default": "./index.js"
+    },
+    "./vite-plus/effect": {
+      "types": "./vite-plus.d.ts",
+      "default": "./effect.js"
     }
   },
   "publishConfig": {
@@ -36,18 +46,34 @@
     "@nkzw/oxlint-config": "4.2.1"
   },
   "devDependencies": {
+    "@effect/tsgo": "0.78.0",
+    "@enfect/oxlint": "^0.10.1",
+    "effect": "^4.2.1",
     "eslint-plugin-perfectionist": "^5.14.0",
     "oxlint": "^1.97.0",
+    "oxlint-plugin-effect": "^0.32.4",
     "tsrs": "^7.1.0-rc.3",
     "vite-plus": "^1.10.0"
   },
   "peerDependencies": {
+    "@effect/tsgo": "^0.78.0",
+    "@enfect/oxlint": "^0.10.1",
     "oxlint": "^1.94.0",
+    "oxlint-plugin-effect": "^0.32.4",
     "tsrs": ">=7.1.0-beta.tsrs2",
     "vite-plus": ">=1.7.0"
   },
   "peerDependenciesMeta": {
+    "@effect/tsgo": {
+      "optional": true
+    },
+    "@enfect/oxlint": {
+      "optional": true
+    },
     "oxlint": {
+      "optional": true
+    },
+    "oxlint-plugin-effect": {
       "optional": true
     },
     "tsrs": {

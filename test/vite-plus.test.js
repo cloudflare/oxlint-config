@@ -60,11 +60,17 @@ test(
       }),
       'types.ts': `
       import cloudflare from '@cloudflare/oxlint-config/vite-plus';
+      import cloudflareEffect from '@cloudflare/oxlint-config/vite-plus/effect';
       import type { OxlintConfig } from 'vite-plus/lint';
       export const lint = {
         env: cloudflare.env,
         extends: [cloudflare],
         ignorePatterns: cloudflare.ignorePatterns,
+      } satisfies OxlintConfig;
+      export const effectLint = {
+        env: cloudflareEffect.env,
+        extends: [cloudflareEffect],
+        ignorePatterns: cloudflareEffect.ignorePatterns,
       } satisfies OxlintConfig;
       if (cloudflare.rules) {
         cloudflare.rules['no-console'] = 'warn';
@@ -92,7 +98,15 @@ test(
     const preset = await realpath(findPackageJSON('@cloudflare/oxlint-config', project));
     const upstream = await realpath(findPackageJSON('@nkzw/oxlint-config', preset));
     for (const consumer of [project, preset, upstream]) {
-      for (const peer of ['oxlint', 'tsrs']) {
+      // The base preset must lint without Effect or its plugins installed.
+      for (const peer of [
+        '@effect/tsgo',
+        '@enfect/oxlint',
+        'effect',
+        'oxlint',
+        'oxlint-plugin-effect',
+        'tsrs',
+      ]) {
         expect(() => findPackageJSON(peer, consumer)).toThrow(
           expect.objectContaining({ code: 'ERR_MODULE_NOT_FOUND' }),
         );
