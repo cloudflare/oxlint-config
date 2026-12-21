@@ -51,10 +51,13 @@ const config = {
     ...nkzw.rules,
 
     eqeqeq: 'error',
+    'import/no-duplicates': ['error', { considerQueryString: true }],
     'import/no-self-import': 'error',
     'no-eval': 'error',
+    'promise/no-new-statics': 'error',
     'quality/no-known-value-widening': 'off',
     'quality/no-object-parameters': 'off',
+    'typescript/no-useless-empty-export': 'error',
     'typescript/unbound-method': 'error',
     'unicorn/prefer-top-level-await': 'off',
 
