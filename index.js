@@ -15,8 +15,7 @@ const config = {
   ...nkzw,
   ignorePatterns: ['**/node_modules/**'],
   overrides: [
-    // nkzw exempts specific application entry points from no-console.
-    ...(nkzw.overrides ?? []).filter(({ rules }) => rules?.['no-console'] !== 'off'),
+    ...(nkzw.overrides ?? []),
     {
       files: typeScriptFiles,
       rules: {
@@ -53,6 +52,7 @@ const config = {
     eqeqeq: 'error',
     'import/no-duplicates': ['error', { considerQueryString: true }],
     'import/no-self-import': 'error',
+    'no-console': 'off',
     'no-eval': 'error',
     'promise/no-new-statics': 'error',
     'quality/no-known-value-widening': 'off',
