@@ -15,7 +15,7 @@ without extra flags.
 Install the preset with Oxlint and `tsrs`, its type-aware backend.
 
 ```sh
-npm install -D @cloudflare/oxlint-config oxlint@^1.97.0 tsrs@^7.1.0-rc.3
+npm install -D @cloudflare/oxlint-config oxlint@^1.97.0 tsrs@^7.1.0
 ```
 
 Create `oxlint.config.ts` in the project root:
