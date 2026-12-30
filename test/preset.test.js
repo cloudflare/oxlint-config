@@ -33,6 +33,9 @@ test('a consumer can load the preset with its lint rules and file overrides', as
         return (value as { text: string }).text;
       }
     `,
+    'chained.ts': `
+      export const read = (value: string) => value as unknown as { text: string };
+    `,
     'compile.ts': "export const count: number = 'one';",
     'eval.js': 'eval("1 + 2");',
     'globals.js': 'export const location = window.location.href + process.cwd();',
@@ -89,6 +92,17 @@ test('a consumer can load the preset with its lint rules and file overrides', as
       compilerOptions: { noEmit: true, strict: true, types: [] },
       include: ['*.ts', 'server/src/*.tsx'],
     }),
+    'type-import.ts': `
+      import { type User } from './user';
+      export const getName = (user: User) => user.name;
+    `,
+    'user.ts': 'export interface User { name: string }',
+    'widened.ts': `
+      export function read(value: string) {
+        const widened: unknown = value;
+        return widened as { text: string };
+      }
+    `,
   };
   await Promise.all(
     Object.entries(fixtures).map(([name, source]) => writeFile(join(project, name), source)),
@@ -113,6 +127,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
   );
   expect(findings.sort()).toEqual([
     'assertion.ts typescript(no-unsafe-type-assertion) error',
+    'chained.ts typescript(no-unsafe-type-assertion) error',
     'compile.ts typescript(TS2322) error',
     'eval.js eslint(no-eval) error',
     'method.ts typescript(unbound-method) error',
@@ -123,5 +138,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
     'self.ts import(no-self-import) error',
     'throw.js eslint(no-throw-literal) error',
     'throw.ts typescript(only-throw-error) error',
+    'type-import.ts import(consistent-type-specifier-style) error',
+    'widened.ts typescript(no-unsafe-type-assertion) error',
   ]);
 });
