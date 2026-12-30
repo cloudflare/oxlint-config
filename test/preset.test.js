@@ -35,9 +35,14 @@ test('a consumer can load the preset with its lint rules and file overrides', as
     `,
     'compile.ts': "export const count: number = 'one';",
     'eval.js': 'eval("1 + 2");',
+    'focused.test.js': `
+      import { test } from 'vitest';
+      test.only('focused', () => {});
+    `,
     'globals.js': 'export const location = window.location.href + process.cwd();',
     'method.test.ts': detachedMethod,
     'method.ts': detachedMethod,
+    'not-a-test.js': 'export const getOnly = (context) => context.only;',
     'nullish.ts': `
       export const loose = (value: number | null | undefined) => value == null;
       export const strict = (value: number | null | undefined) =>
@@ -115,6 +120,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
     'assertion.ts typescript(no-unsafe-type-assertion) error',
     'compile.ts typescript(TS2322) error',
     'eval.js eslint(no-eval) error',
+    'focused.test.js vitest(no-focused-tests) error',
     'method.ts typescript(unbound-method) error',
     'nullish.ts eslint(eqeqeq) error',
     'promises.ts typescript(no-floating-promises) error',

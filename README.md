@@ -110,6 +110,8 @@ agents the full workflow. The npm package includes it at the same path.
 - `@ts-ignore` is banned. `@ts-expect-error` needs a description.
 - `eval`, including indirect calls, is an error. So is a module importing
   itself.
+- Focused Vitest and Jest tests, such as `test.only`, are errors. For Playwright,
+  set `forbidOnly: !!process.env.CI` in its config.
 - TypeScript uses `typescript/only-throw-error` instead of `no-throw-literal`.
   JavaScript keeps `no-throw-literal` and turns off the five
   `typescript/no-unsafe-*` rules.

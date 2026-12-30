@@ -54,12 +54,14 @@ const config = {
     'import/no-self-import': 'error',
     'no-console': 'off',
     'no-eval': 'error',
+    'no-only-tests/no-only-tests': 'off',
     'promise/no-new-statics': 'error',
     'quality/no-known-value-widening': 'off',
     'quality/no-object-parameters': 'off',
     'typescript/no-useless-empty-export': 'error',
     'typescript/unbound-method': 'error',
     'unicorn/prefer-top-level-await': 'off',
+    'vitest/no-focused-tests': 'error',
 
     // Keep types out of runtime imports.
     'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
